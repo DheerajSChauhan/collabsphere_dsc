@@ -41,29 +41,29 @@ router.get('/auth/login/success', async (req, res) => {
       const email = req.user.emails[0].value;
       const profileExists = await checkEmail(email);
       const id = await getId(email);
-      res.status(200).json({
+
+      return res.status(200).json({
         success: true,
         message: "successful",
         user: req.user,
         profileExists,
         id
       });
+    } else {
+      // 🔥 THIS WAS MISSING
+      return res.status(401).json({
+        success: false,
+        message: "Not authenticated"
+      });
     }
   } catch (error) {
     console.error("Error handling login success:", error);
-    res.status(500).json({ success: false, message: "Internal server error" });
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
   }
 });
 
-router.get("/auth/logout", (req, res) => {
-  req.logout((err) => {
-    if (err) console.log(err);
-    res.redirect(CLIENT_URL);
-  });
-});
-
-router.get("/auth/login/failed", (req, res) => {
-  res.status(401).json({ success: false, message: "failure" });
-});
 
 module.exports = router;

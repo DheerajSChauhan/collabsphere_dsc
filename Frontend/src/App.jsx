@@ -21,31 +21,30 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const getUser = async () => {
-      try {
-        const res = await api.get("/auth/login/success");
-        setUser(res.data);
-      } catch {
-        setUser(null);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const timeout = setTimeout(() => {
+    console.log("Auth timeout – forcing UI to load");
+    setLoading(false);
+  }, 5000);
 
-    getUser();
-  }, []);
+  const getUser = async () => {
+    try {
+      const res = await api.get("/auth/login/success");
+      setUser(res.data);
+    } catch {
+      setUser(null);
+    } finally {
+      clearTimeout(timeout);
+      setLoading(false);
+    }
+  };
+
+  getUser();
+}, []);
+
 
   if (loading) {
     return <div>Loading...</div>;
   }
-
-  return (
-    <Routes>
-      {/* routes unchanged */}
-    </Routes>
-  );
-}
-
   return (
     <Routes>
       <Route
