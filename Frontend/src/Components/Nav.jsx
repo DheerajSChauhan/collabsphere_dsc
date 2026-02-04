@@ -6,11 +6,15 @@ function Nav({user}) {
     
     
 
-    let googleAuth = (e) => {
-        e.preventDefault();
-        window.open(`${url}/auth/google`,"_self");
+    // let googleAuth = (e) => {
+    //     e.preventDefault();
+    //     window.open(`${url}/auth/google`,"_self");
         
+    // };
+    const googleAuth = () => {
+        window.location.href = `${import.meta.env.VITE_BACKEND_URL}/auth/google`;
     };
+
     
     
   return (
