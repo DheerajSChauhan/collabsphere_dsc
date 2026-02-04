@@ -120,12 +120,11 @@ app.get('/', (req, res) => {
 //
 // --- 5. SERVER LISTEN (FOR LOCAL DEV) AND EXPORT (FOR VERCEL) ---
 //
-if (process.env.NODE_ENV !== "production") {
-  const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5000;
 
-  app.listen(PORT, () => {
-    console.log(`🚀 Server listening on http://localhost:${PORT}`);
-  });
-}
+app.listen(PORT, () => {
+  console.log(`🚀 Server listening on port ${PORT}`);
+});
+
 
 module.exports = app;
