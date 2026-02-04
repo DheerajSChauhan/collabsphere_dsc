@@ -49,7 +49,6 @@ app.use(session({
 // --- END SESSION CONFIG ---
 //
 
-const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 console.log("BACKEND_URL =", process.env.BACKEND_URL);
