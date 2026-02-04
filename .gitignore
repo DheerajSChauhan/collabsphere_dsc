@@ -1,0 +1,26 @@
+# ========================
+# Node / JS
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================
+# Environment files (IMPORTANT)
+# ========================
+.env
+.env.*
+
+# ========================
+# Build outputs
+# ========================
+dist/
+build/
+
+# ========================
+# OS / Editor
+# ========================
+.DS_Store
+.vscode/
+.idea/
