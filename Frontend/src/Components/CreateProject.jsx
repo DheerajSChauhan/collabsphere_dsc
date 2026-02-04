@@ -1,28 +1,33 @@
 import React, { useRef } from "react";
+import api from "../api";
 import '../assets/css/projectMain.css'
-import axios from 'axios'
 import { Link, useNavigate } from "react-router-dom";
+
 function CreateProject({user}) {
     const ProjectTitle=useRef();
     const ProjectDesc=useRef();
     const ProjectGit=useRef();
     const ProjectField=useRef();
     let navigate=useNavigate();
-    const handleSubmit=(e)=>{
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        let title=ProjectTitle.current.value;
-        let desc=ProjectDesc.current.value;
-        let git=ProjectGit.current.value;
-        let field=ProjectField.current.value;
-        ProjectTitle.current.value="";
-        ProjectDesc.current.value="";
-        ProjectGit.current.value="";
-        ProjectField.current.value="";
-        let id=user?.id;
-        axios.post('https://collab-sphere-beta.vercel.app/project/new',{title,desc,git,id,field});
+
+        let title = ProjectTitle.current.value;
+        let desc = ProjectDesc.current.value;
+        let git = ProjectGit.current.value;
+        let field = ProjectField.current.value;
+        let id = user?.id;
+
+        await api.post('/project/new', { title, desc, git, id, field });
+
+        ProjectTitle.current.value = "";
+        ProjectDesc.current.value = "";
+        ProjectGit.current.value = "";
+        ProjectField.current.value = "";
+
         navigate('/app/project');
-        
-    }
+    };
+
   return (
     <div>
         <div className="container_modal">

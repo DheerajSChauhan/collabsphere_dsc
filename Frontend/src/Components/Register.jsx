@@ -1,59 +1,39 @@
-import React, { useRef, useState } from 'react'
-import '../assets/css/Register.css'
-import axios from 'axios'
-import random from 'random'
-import { Navigate, useNavigate } from 'react-router-dom';
-import { url } from '../App';
-function Register({user,setUser}) {
-  
-  let navigate=useNavigate();
-  const nameRef=useRef();
-  const emailRef=useRef();
-  const picRef=useRef();
-  const gitRef=useRef();
-  const linkRef=useRef();
-  const RegRef=useRef();
-  const [skills,setSkills]=useState([]);
-  function handleChange(e){
-    let skill=e.target.value;
-    if(e.target.checked){
-      setSkills([...skills,skill]);
-    }else{
-      setSkills(skills.filter((s)=>s!==skill));
-    }
-  }
+import React, { useRef, useState } from "react";
+import "../assets/css/Register.css";
+import { useNavigate } from "react-router-dom";
+import api from "../api";
+
+function Register({ user, setUser }) {
+  const navigate = useNavigate();
+  const nameRef = useRef();
+  const emailRef = useRef();
+  const picRef = useRef();
+  const gitRef = useRef();
+  const linkRef = useRef();
+  const RegRef = useRef();
+  const [skills, setSkills] = useState([]);
+
   async function handleForm(e) {
     e.preventDefault();
-    const name = nameRef.current.value;
-    const email = emailRef.current.value;
-    const github = gitRef.current.value;
-    const linkedin = linkRef.current.value;
-    const img = picRef.current.files[0];
-    const formData = new FormData();
-    const reg=RegRef.current.value;
-    let nameArr=JSON.stringify(name.split(' '));
-    formData.append('name', nameArr);
-    formData.append('email', email);
-    formData.append('github', github);
-    formData.append('linkedin', linkedin);
-    formData.append('img', img);
-    formData.append('skills', JSON.stringify(skills));
-    formData.append('reg', reg);
-    try {
-      const response = await axios.post(`${url}/new/profile`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
 
+    const formData = new FormData();
+    formData.append("name", JSON.stringify(nameRef.current.value.split(" ")));
+    formData.append("email", emailRef.current.value);
+    formData.append("github", gitRef.current.value);
+    formData.append("linkedin", linkRef.current.value);
+    formData.append("img", picRef.current.files[0]);
+    formData.append("skills", JSON.stringify(skills));
+    formData.append("reg", RegRef.current.value);
+
+    try {
+      await api.post("/new/profile", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
       });
-      setUser(prevUser=>({
-        ...prevUser,profileExists:true
-      }))
-      navigate('/');
-      
-      
-    } catch (error) {
-      console.error('Error submitting form:', error);
+
+      setUser(prev => ({ ...prev, profileExists: true }));
+      navigate("/");
+    } catch (err) {
+      console.error("Error submitting form:", err);
     }
   }
   return (

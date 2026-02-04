@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import "../assets/css/projectMain.css";
 import { index } from "../assets/js/index.js";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
 import ProjectsList from "./ProjectsList.jsx";
 import { url } from "../App.jsx";
+import api from "../api.js";
 function ProjectMain({ user }) {
   index();
   let navigate = useNavigate();
@@ -26,11 +26,11 @@ function ProjectMain({ user }) {
       setTimeout(async () => {
         let response;
         if (present === "project") {
-          response = await axios.get(`${url}/project`, {
+          response = await api.get(`/project`, {
             params: { userId: id },
           });
         } else {
-          response = await axios.get(`${url}/project/all`);
+          response = await api.get(`/project/all`);
         }
         SetProject(response.data);
         setShowProjects(true);

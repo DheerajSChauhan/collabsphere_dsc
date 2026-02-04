@@ -1,33 +1,43 @@
-import axios from "axios";
+import api from "../api";
 import React, { useEffect, useState } from "react";
 import CommList from "./CommList";
-import '../assets/css/Home.css'
-import { url } from "../App";
-function JoinedComm({ user }) {
-  let id = user?.id;
-  let [joinedCommunity, setJoinedCommunity] = useState([]);
-  let getJoinedComm = async () => {
-    let response = await axios.get(`${url}/community/joined`, {
-      params: { id },
-    });
-    setJoinedCommunity(response.data);
-  };
-  useEffect(() => {
-    getJoinedComm();
-  },[]);
-  return (
-    <div>
-      <div className="home-div">
-        <div id="community-head">Joined Communities</div>
+import "../assets/css/Home.css";
 
-        <div className="communities">
-          {joinedCommunity?.map((community)=>(
-            <CommList  key={community._id} id={community._id}name={community.name} desc={community.description} user={user}/>
-          ))}
-            
-          </div>
-        </div>
+function JoinedComm({ user }) {
+  const id = user?.id;
+  const [joinedCommunity, setJoinedCommunity] = useState([]);
+
+  const getJoinedComm = async () => {
+    try {
+      const response = await api.get("/community/joined", {
+        params: { id },
+      });
+      setJoinedCommunity(response.data);
+    } catch (err) {
+      console.error("Failed to fetch joined communities", err);
+    }
+  };
+
+  useEffect(() => {
+    if (id) getJoinedComm();
+  }, [id]);
+
+  return (
+    <div className="home-div">
+      <div id="community-head">Joined Communities</div>
+
+      <div className="communities">
+        {joinedCommunity.map((community) => (
+          <CommList
+            key={community._id}
+            id={community._id}
+            name={community.name}
+            desc={community.description}
+            user={user}
+          />
+        ))}
       </div>
+    </div>
   );
 }
 

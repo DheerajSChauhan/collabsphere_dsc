@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import axios from 'axios';
 import LeaderComp from "./LeaderComp";
 import '../assets/css/Profile.css';
 import { url } from "../App";
+import api from "../api";
 
 function Leader({ user }) {
   const [leader, setLeader] = useState([]);
@@ -11,7 +11,7 @@ function Leader({ user }) {
   useEffect(() => {
     async function getLeaderBoard() {
       try {
-        const response = await axios.get(`${url}/leader`);
+        const response = await api.get(`${url}/leader`);
         setLeader(response.data); // Assuming the response.data is an array
       } catch (error) {
         console.error("Error fetching leaderboard:", error);

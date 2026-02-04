@@ -4,11 +4,11 @@ import banner1 from "../assets/images/banner1.png";
 import machine from "../assets/images/machine-learning-banner2.jpg";
 import uibanner from "../assets/images/ui-banner2.jpg";
 import web from "../assets/images/website-development-banner.avif";
-import axios from "axios";
 import CommList from "./CommList";
 import profileImg from "../assets/images/collabsphere-logo-dark.jpg";
 import { useNavigate } from "react-router-dom";
 import { url } from "../App";
+import api from "../api";
 
 function Lists({ user }) {
   const [communitiesArr, setCommunity] = useState([]);
@@ -23,7 +23,7 @@ function Lists({ user }) {
     e.preventDefault();
     const search = searchRef.current.value;
     try {
-      const response = await axios.get(`${url}/find/user`, {
+      const response = await api.get(`/find/user`, {
         params: { search },
       });
       console.log(response.data);
@@ -36,7 +36,7 @@ function Lists({ user }) {
   useEffect(() => {
     const getCommunity = async () => {
       try {
-        const response = await axios.get(`${url}/community/all`);
+        const response = await api.get(`/community/all`);
         
         setCommunity(response.data);
       } catch (error) {

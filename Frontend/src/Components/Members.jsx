@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import profileImg from '../assets/images/collabsphere-logo-dark.jpg';
 import { url } from "../App";
+import api from "../api";
 
 function Members({ userId, PId }) {
   const [showMember, setShowMember] = useState(true);
@@ -13,7 +13,7 @@ function Members({ userId, PId }) {
 
   const accept = async () => {
     try {
-      await axios.post(`${url}/project/${PId}/accept`, { userId });
+      await api.post(`/project/${PId}/accept`, { userId });
       setShowMember(false);
     } catch (error) {
       console.error("Error accepting member:", error);
@@ -22,7 +22,7 @@ function Members({ userId, PId }) {
 
   const reject = async () => {
     try {
-      await axios.post(`${url}/project/${PId}/reject`, { userId });
+      await api.post(`/project/${PId}/reject`, { userId });
       setShowMember(false);
     } catch (error) {
       console.error("Error rejecting member:", error);
@@ -39,7 +39,7 @@ function Members({ userId, PId }) {
   useEffect(() => {
     const getUser = async () => {
       try {
-        const response = await axios.get(`${url}/user/${userId}`);
+        const response = await api.get(`/user/${userId}`);
         setUserInfo(response.data.user);
       } catch (error) {
         console.error("Error fetching user information:", error);

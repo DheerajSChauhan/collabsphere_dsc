@@ -1,8 +1,9 @@
-import axios from "axios";
+
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import profileImg from "../assets/images/collabsphere-logo-dark.jpg";
 import { url } from "../App";
+import api from "../api";
 // import "../assets/css/projectMain.css";
 
 function ParticipantsComm({ user }) {
@@ -13,8 +14,8 @@ function ParticipantsComm({ user }) {
     navigate(`/app/profile/${user}`);
   };
   let getPartList = async () => {
-    let response = await axios.get(
-      `${url}/community/joined/${id}/members`
+    let response = await api.get(
+      `/community/joined/${id}/members`
     );
     console.log(response);
     setParticipantsList(response?.data);

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import profileImg from '../assets/images/collabsphere-logo-dark.jpg';
 import '../assets/css/Profile.css';
-import axios from 'axios';
 import { useParams } from 'react-router-dom';
 import ProjectCard from './ProjectCard';
 import { url } from '../App';
+import api from '../api';
 
 function Profile({ user }) {
   
@@ -18,11 +18,11 @@ function Profile({ user }) {
   useEffect(() => {
     const getProfile = async () => {
       try {
-        const response = await axios.get(`${url}/user/${id}`);
+        const response = await api.get(`/user/${id}`);
         SetUserInfo(response);
 
         // Fetch projects for the user
-        const projectsResponse = await axios.get(`${url}/project?userId=${id}`);
+        const projectsResponse = await api.get(`/project?userId=${id}`);
         setProjects(projectsResponse.data);
       } catch (error) {
         console.error('Error fetching profile or projects:', error);

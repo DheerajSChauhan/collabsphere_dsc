@@ -1,6 +1,8 @@
-import axios from 'axios'
+import api from '../api';
 import React, { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
 
 
 function CommList({id,name,desc,user,contains}) {
@@ -13,15 +15,31 @@ function CommList({id,name,desc,user,contains}) {
     let seeMore=async()=>{
         navigate(`${id}/members`);
     }
-    let join=async()=>{
-        setCommPresent(true);
-        await axios.post(`https://collab-sphere-beta.vercel.app/community/join/${id}`,{userId});
-        
-    }
-    let leave=async()=>{
-      setCommPresent(false);
-      await axios.post(`https://collab-sphere-beta.vercel.app/community/leave/${id}`,{userId});
+
+let join = async () => {
+  try {
+    setCommPresent(true);
+    await api.post(`/community/join/${id}`, { userId });
+  } catch (err) {
+    console.error(err);
+    setCommPresent(false);
   }
+};
+
+let leave = async () => {
+  try {
+    setCommPresent(false);
+    await api.post(`/community/leave/${id}`, { userId });
+  } catch (err) {
+    console.error(err);
+    setCommPresent(true);
+  }
+};
+
+
+
+
+
   return (
     <div>
       <div className="card-special" id={id}>

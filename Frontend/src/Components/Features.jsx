@@ -1,5 +1,4 @@
 import React, { Fragment, useRef } from "react";
-import axios from "axios";
 import heroBlack from "../assets/images/hero-back.webp";
 import community from "../assets/images/join-community.png";
 import projects from "../assets/images/projects.svg";
@@ -17,6 +16,7 @@ import x from "../assets/images/x.svg";
 import youtube from "../assets/images/youtube.svg";
 import instagram from "../assets/images/instagram.svg";
 import linkedin from "../assets/images/linkedin.svg";
+import api from "../api";
 
 import { useNavigate } from "react-router-dom";
 
@@ -37,7 +37,7 @@ function Features({user}) {
     const name = nameRef.current.value;
     const email = emailRef.current.value;
     const message = messageRef.current.value;
-    await axios.post("https://collab-sphere-beta.vercel.app/feedback", {
+    await api.post("/feedback", {
       name,
       email,
       message,
