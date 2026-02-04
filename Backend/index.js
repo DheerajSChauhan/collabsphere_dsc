@@ -20,13 +20,6 @@ const createCommunities = require('./seed');
 const { MongoClient, ServerApiVersion } = require('mongodb');
 const MongoStore = require('connect-mongo'); // 1. Import MongoStore
 
-// try {
-//   mongoose.connect(process.env.MONGO_URI);
-//   console.log('"MongoDB connected"');
-// } catch (e) {
-//   console.log(e.message);
-// }
-
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB connected"))
   .catch(err => {
@@ -61,20 +54,31 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 console.log("BACKEND_URL =", process.env.BACKEND_URL);
 
+const backendUrl =
+  (process.env.BACKEND_URL || "http://localhost:5000").replace(/\/$/, "");
+
+console.log("Normalized BACKEND_URL =", backendUrl);
+
+
+const backendUrl =
+  (process.env.BACKEND_URL || "http://localhost:5000").replace(/\/$/, "");
+
+console.log("Normalized BACKEND_URL =", backendUrl);
+
 passport.use(
   new GoogleStrategy(
     {
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: `${process.env.BACKEND_URL}/auth/google/callback`,
+      callbackURL: `${backendUrl}/auth/google/callback`,
       scope: ["profile", "email"],
     },
     function (accessToken, refreshToken, profile, done) {
-      // later: save/find user in DB
       done(null, profile);
     }
   )
 );
+
 
 
 //
