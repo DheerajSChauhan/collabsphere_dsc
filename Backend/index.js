@@ -59,11 +59,6 @@ const backendUrl =
 console.log("Normalized BACKEND_URL =", backendUrl);
 
 
-const backendUrl =
-  (process.env.BACKEND_URL || "http://localhost:5000").replace(/\/$/, "");
-
-console.log("Normalized BACKEND_URL =", backendUrl);
-
 passport.use(
   new GoogleStrategy(
     {
